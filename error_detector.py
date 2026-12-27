@@ -1,25 +1,30 @@
-def detect_errors(log_lines):
-    errors = []
+def count_log_messages(log_lines):
+    info_count = 0
+    warning_count = 0
+    error_count = 0
 
     for line in log_lines:
-        if "ERROR" in line:
-            errors.append(line.strip())
+        if "[INFO]" in line:
+            info_count += 1
 
-    print("Total log lines:", len(log_lines))
-    print("Total errors:", len(errors))
+        elif "[WARNING]" in line:
+            warning_count += 1
 
-    print("\nErrors found:")
-    for error in errors:
-        print(error)
+        elif "[ERROR]" in line:
+            error_count += 1
+
+    print("Total INFO messages:", info_count)
+    print("Total WARNING messages:", warning_count)
+    print("Total ERROR messages:", error_count)
 
 
 logs = [
     "[INFO] System boot started",
-    "[INFO] Clock initialized",
+    "[WARNING] Temperature is high",
     "[ERROR] Power rail voltage low",
-    "[INFO] UART communication started",
+    "[INFO] Clock initialized",
     "[ERROR] Device reset detected",
-    "[INFO] Test completed"
+    "[WARNING] Voltage fluctuation"
 ]
 
-detect_errors(logs)
+count_log_messages(logs)
